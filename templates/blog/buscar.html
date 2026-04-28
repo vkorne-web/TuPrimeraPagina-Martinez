@@ -1,0 +1,41 @@
+﻿{% extends "blog/base.html" %}
+
+{% block titulo %}Buscar Posts - Mi Blog{% endblock %}
+
+{% block contenido %}
+<h1 class="mb-4">🔍 Buscar Posts</h1>
+
+<form method="get" action="{% url 'buscar' %}" class="mb-4">
+    <div class="input-group">
+        {{ form.termino }}
+        <button type="submit" class="btn btn-primary">Buscar</button>
+    </div>
+</form>
+
+{% if termino %}
+    <h2>Resultados para: "{{ termino }}"</h2>
+    {% if resultados %}
+        <div class="row mt-3">
+            {% for post in resultados %}
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ post.titulo }}</h5>
+                            <h6 class="card-subtitle text-muted mb-2">
+                                Por {{ post.autor.nombre }}
+                                {% if post.categoria %} · {{ post.categoria.nombre }}{% endif %}
+                            </h6>
+                            <p class="card-text">{{ post.contenido|truncatewords:30 }}</p>
+                        </div>
+                        <div class="card-footer text-muted small">
+                            {{ post.fecha_publicacion|date:"d/m/Y H:i" }}
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-warning mt-3">No se encontraron posts con ese título.</div>
+    {% endif %}
+{% endif %}
+{% endblock %}

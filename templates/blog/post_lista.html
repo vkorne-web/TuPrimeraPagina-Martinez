@@ -1,0 +1,34 @@
+﻿{% extends "blog/base.html" %}
+
+{% block titulo %}Posts - Mi Blog{% endblock %}
+
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Posts</h1>
+    <a href="{% url 'post_crear' %}" class="btn btn-primary">➕ Nuevo Post</a>
+</div>
+
+{% if posts %}
+    <div class="row">
+        {% for post in posts %}
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ post.titulo }}</h5>
+                        <h6 class="card-subtitle text-muted mb-2">
+                            Por {{ post.autor.nombre }}
+                            {% if post.categoria %} · {{ post.categoria.nombre }}{% endif %}
+                        </h6>
+                        <p class="card-text">{{ post.contenido|truncatewords:30 }}</p>
+                    </div>
+                    <div class="card-footer text-muted small">
+                        {{ post.fecha_publicacion|date:"d/m/Y H:i" }}
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-warning">No hay posts todavía.</div>
+{% endif %}
+{% endblock %}
